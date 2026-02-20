@@ -1,0 +1,178 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Event Calendar | Artist Hub{% endblock %}
+
+{% block content %}
+<div class="mb-4 pb-3 border-bottom border-2" style="border-color: var(--shahi-gold) !important;">
+    <div class="row align-items-center g-3">
+        <div class="col-12 col-md">
+            <h6 class="text-uppercase fw-bold mb-1" style="letter-spacing: 0.2em; color: var(--shahi-gold); font-size: 0.7rem;">Timeline Schedule</h6>
+            <h1 class="display-5 fw-normal mb-0">Event Calendar</h1>
+        </div>
+        <div class="col-12 col-md-auto text-center">
+            <a href="{% url 'event_create' %}" class="btn btn-primary btn-mobile-full">
+                <i class="bi bi-calendar-check-fill me-2"></i> Schedule Event
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Scheduling Filters -->
+<div class="event-card mb-4 p-3 p-lg-4">
+    <form method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-5">
+                <label class="small text-uppercase fw-bold mb-2 d-block" style="color: var(--shahi-gold); font-size: 0.7rem;">Activation Timeline</label>
+                <input type="date" name="date" class="form-control bg-light border-0" value="{{ date_filter }}">
+            </div>
+            <div class="col-12 col-md-4">
+                <button class="btn btn-primary w-100" type="submit">Refresh Calendar</button>
+            </div>
+            {% if date_filter %}
+            <div class="col-12 text-center text-md-start">
+                <a href="{% url 'event_list' %}" class="small text-decoration-none fw-bold" style="color: var(--royal-teal);">Clear Date Filter</a>
+            </div>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Responsive Content -->
+<div class="d-grid gap-3 d-md-none">
+    <!-- Mobile Card View -->
+    {% for event in page_obj %}
+    <div class="event-card p-3 mb-0">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                {% if event.event_date < today %}
+                    <span class="event-badge opacity-50 small">Completed</span>
+                {% else %}
+                    <span class="event-badge status-upcoming small">Upcoming</span>
+                {% endif %}
+                <h5 class="fw-bold mt-2 mb-1">{{ event.name }}</h5>
+                <div class="small fw-bold text-muted"><i class="bi bi-calendar3 me-1"></i> {{ event.event_date|date:"d M Y" }}</div>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-link text-dark p-0" data-bs-toggle="dropdown">
+                    <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                    <li><a class="dropdown-item fw-bold py-2" href="{% url 'event_edit' event.pk %}">Configure</a></li>
+                    <li>
+                        <form action="{% url 'event_delete' event.pk %}" method="post" onsubmit="return confirm('Abort this event?')">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item fw-bold text-danger py-2">Delete</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-1 mt-2 pt-2 border-top">
+            {% for artist in event.artists.all %}
+                <span class="badge bg-light text-dark border py-1 px-2" style="font-size: 0.65rem;">{{ artist.name }}</span>
+            {% empty %}
+                <span class="small fst-italic text-muted">Awaiting allocation</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center py-5 opacity-50">Empty calendar.</div>
+    {% endfor %}
+</div>
+
+<!-- Desktop Table View -->
+<div class="event-card p-0 overflow-hidden shadow-sm d-none d-md-block">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-3">Status</th>
+                    <th>Event Identity</th>
+                    <th>Scheduled Date</th>
+                    <th>Talent</th>
+                    <th class="text-end pe-3">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in page_obj %}
+                <tr>
+                    <td class="ps-3">
+                        {% if event.event_date < today %}
+                            <span class="event-badge opacity-50" style="font-size: 0.65rem;">Archive</span>
+                        {% else %}
+                            <span class="event-badge status-upcoming" style="font-size: 0.65rem;">Live</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="fw-bold h6 mb-0">{{ event.name }}</div>
+                        <div class="small text-muted" style="font-size: 0.6rem;">ID: #{{ event.id }}</div>
+                    </td>
+                    <td class="fw-bold small">{{ event.event_date|date:"d M, Y" }}</td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for artist in event.artists.all %}
+                                <span class="badge bg-light text-dark border" style="font-size: 0.65rem;">{{ artist.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td class="text-end pe-3">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{% url 'event_edit' event.pk %}" class="btn btn-sm btn-outline-custom p-1 px-2"><i class="bi bi-pencil"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination with Page Jump -->
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mt-4 gap-4">
+    <div class="text-muted small order-3 order-sm-1">
+        Page <span class="fw-bold text-dark">{{ page_obj.number }}</span> of {{ page_obj.paginator.num_pages }}
+    </div>
+
+    <!-- Page Jump Input -->
+    <div class="order-2 d-flex align-items-center gap-2">
+        <label class="small text-uppercase fw-bold opacity-50" style="font-size: 0.6rem;">Go To</label>
+        <div class="input-group input-group-sm" style="width: 100px;">
+            <input type="number" id="eventPageJumpInput" class="form-control text-center py-1" min="1" max="{{ page_obj.paginator.num_pages }}" placeholder="{{ page_obj.number }}">
+            <button class="btn btn-primary px-2" type="button" onclick="jumpToEventPage()" style="min-height: auto; padding: 0.2rem 0.5rem;">
+                <i class="bi bi-arrow-right-short"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="order-1 order-sm-3">
+        <ul class="pagination pagination-sm mb-0 gap-2">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link border bg-white rounded-circle p-2 text-dark" href="?page={{ page_obj.previous_page_number }}&date={{ date_filter }}&per_page={{ per_page }}"><i class="bi bi-chevron-left px-1"></i></a></li>
+            {% endif %}
+            
+            <li class="page-item"><span class="page-link border-0 bg-transparent fw-bold text-dark px-3 py-2">{{ page_obj.number }}</span></li>
+            
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link border bg-white rounded-circle p-2 text-dark" href="?page={{ page_obj.next_page_number }}&date={{ date_filter }}&per_page={{ per_page }}"><i class="bi bi-chevron-right px-1"></i></a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+
+<script>
+    function jumpToEventPage() {
+        const page = document.getElementById('eventPageJumpInput').value;
+        if (page && page > 0 && page <= {{ page_obj.paginator.num_pages }}) {
+            const urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('page', page);
+            window.location.search = urlParams.toString();
+        }
+    }
+    // Handle Enter key for the jump input
+    document.getElementById('eventPageJumpInput')?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            jumpToEventPage();
+        }
+    });
+</script>
+{% endblock %}

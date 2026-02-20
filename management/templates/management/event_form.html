@@ -1,0 +1,84 @@
+{% extends 'management/base.html' %}
+
+{% block title %}{% if event %}Edit Event{% else %}Schedule Event{% endif %} | Artist Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+        <div class="event-card p-3 p-md-5">
+            <div class="mb-4 text-center text-md-start">
+                <a href="{% url 'event_list' %}" class="small text-decoration-none mb-2 d-inline-block text-uppercase fw-bold" style="color: var(--shahi-gold); letter-spacing: 0.1rem; font-size: 0.7rem;">
+                    <i class="bi bi-arrow-left me-1"></i> Timeline Archive
+                </a>
+                <h1 class="display-6 mb-0">{% if event %}Edit Event{% else %}Event Scheduling{% endif %}</h1>
+            </div>
+
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                
+                <div class="row g-4">
+                    <!-- Event Specifics -->
+                    <div class="col-12 col-lg-6 border-lg-end" style="border-color: var(--mandala-border) !important;">
+                        <div class="small text-uppercase fw-bold mb-4 pb-2 border-bottom" style="color: var(--royal-teal); font-size: 0.7rem;">Engagement Parameters</div>
+                        
+                        <div class="mb-4">
+                            <label for="name" class="small fw-bold text-uppercase mb-2 d-block" style="color: var(--shahi-gold); font-size: 0.7rem;">Event Title</label>
+                            <input type="text" 
+                                   class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                                   id="name" 
+                                   name="name" 
+                                   placeholder="e.g. Royal Wedding Soirée"
+                                   required 
+                                   value="{% if data.name %}{{ data.name }}{% elif event %}{{ event.name }}{% endif %}">
+                            {% if errors.name %}
+                            <div class="invalid-feedback small fw-bold mt-2">{{ errors.name.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-5">
+                            <label for="event_date" class="small fw-bold text-uppercase mb-2 d-block" style="color: var(--shahi-gold); font-size: 0.7rem;">Target Date</label>
+                            <input type="date" 
+                                   class="form-control {% if errors.event_date %}is-invalid{% endif %}" 
+                                   id="event_date" 
+                                   name="event_date" 
+                                   required 
+                                   value="{% if data.event_date %}{{ data.event_date }}{% elif event %}{{ event.event_date|date:'Y-m-d' }}{% endif %}">
+                        </div>
+                    </div>
+
+                    <!-- Resource Assignment -->
+                    <div class="col-12 col-lg-6 ps-lg-4">
+                        <div class="small text-uppercase fw-bold mb-4 pb-2 border-bottom" style="color: var(--royal-teal); font-size: 0.7rem;">Artist Allocation</div>
+                        
+                        <label class="small fw-bold text-uppercase mb-2 d-block" style="color: var(--shahi-gold); font-size: 0.7rem;">Select Mandated Artists</label>
+                        <div class="event-card p-0 overflow-auto bg-light border-0 shadow-none" style="max-height: 250px;">
+                            <div class="list-group list-group-flush border">
+                                {% for artist in artists %}
+                                <label class="list-group-item p-3 d-flex align-items-center bg-transparent" style="cursor: pointer;">
+                                    <input class="form-check-input rounded-0 mt-0" type="checkbox" name="artists" value="{{ artist.id }}" 
+                                           {% if artist.id in selected_artists %}checked{% endif %}
+                                           style="border-color: var(--shahi-gold); width: 1.2rem; height: 1.2rem;">
+                                    <span class="ms-3 fw-bold text-dark" style="font-size: 0.85rem;">{{ artist.name }}</span>
+                                </label>
+                                {% empty %}
+                                <div class="p-4 text-center opacity-50 small">Artist registry is currently empty.</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% if errors.artists %}
+                        <div class="text-danger small fw-bold mt-2" style="font-size: 0.7rem;">{{ errors.artists.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="text-center mt-5 pt-4 border-top">
+                    <button type="submit" class="btn btn-primary d-block w-100 py-3 mb-3 fw-bold">
+                        {% if event %}Confirm Updates{% else %}Lock Production Schedule{% endif %}
+                    </button>
+                    <a href="{% url 'event_list' %}" class="small text-decoration-none text-muted text-uppercase fw-bold" style="font-size: 0.65rem;">Abort Process</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

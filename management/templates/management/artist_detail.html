@@ -1,0 +1,86 @@
+{% extends 'management/base.html' %}
+
+{% block title %}Artist Portfolio | {{ artist.name }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Profile Card -->
+    <div class="col-12 col-lg-4">
+        <div class="event-card text-center mb-0">
+            <div class="mx-auto border border-3 rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px; border-color: var(--shahi-gold) !important; background: var(--royal-teal);">
+                <i class="bi bi-person-fill text-white" style="font-size: 3rem;"></i>
+            </div>
+            <h1 class="h3 mb-1">{{ artist.name }}</h1>
+            <div class="small fw-bold text-uppercase mb-4" style="letter-spacing: 0.1rem; color: var(--shahi-gold); font-size: 0.7rem;">Elite Artist Identity</div>
+
+            <div class="row py-3 border-top border-bottom my-4 g-0">
+                <div class="col-12">
+                    <h3 class="fw-bold mb-0" style="color: var(--royal-teal);">{{ artist.events.count }}</h3>
+                    <div class="small text-uppercase fw-bold opacity-60" style="font-size: 0.65rem;">Active Performances</div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-3 mt-5">
+                <a href="{% url 'artist_assign_event' artist.pk %}" class="btn btn-primary d-flex justify-content-between align-items-center">
+                    Assign Event <i class="bi bi-calendar-plus ms-2"></i>
+                </a>
+                <a href="{% url 'artist_edit' artist.pk %}" class="btn btn-outline-custom d-flex justify-content-between align-items-center">
+                    Modify Portfolio <i class="bi bi-pencil-square ms-2"></i>
+                </a>
+                <a href="{% url 'artist_list' %}" class="btn btn-outline-custom">
+                    <i class="bi bi-arrow-left me-2"></i> To Repertory
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="col-12 col-lg-8">
+        <div class="mb-4 pb-2 border-bottom border-2 d-flex align-items-end justify-content-between" style="border-color: var(--shahi-gold) !important;">
+            <h4 class="mb-0">Engagements History</h4>
+            <span class="small fw-bold text-uppercase opacity-50 d-none d-sm-inline">Chronology</span>
+        </div>
+
+        {% if grouped_events %}
+            <div class="ps-3 border-start border-2 ms-2" style="border-color: var(--mandala-border) !important;">
+                {% for group in grouped_events %}
+                <div class="mb-4 position-relative">
+                    <!-- Dot -->
+                    <div class="position-absolute rounded-circle" style="width: 12px; height: 12px; left: -25px; top: 12px; background: var(--shahi-gold); border: 2px solid var(--ivory-bg);"></div>
+                    
+                    <div class="mb-3">
+                        <span class="h6 mb-0 fw-bold" style="color: var(--shahi-gold);">{{ group.date|date:"d M Y" }}</span>
+                        <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.6rem;">{{ group.date|date:"l" }}</div>
+                    </div>
+
+                    <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-3">
+                        {% for event in group.list %}
+                        <div class="col">
+                            <div class="event-card p-3 h-100 shadow-sm transition-royal">
+                                <div class="d-flex flex-column h-100 justify-content-between">
+                                    <div class="mb-3">
+                                        <div class="small text-uppercase fw-bold opacity-60 mb-1" style="font-size: 0.6rem;">Production</div>
+                                        <h6 class="fw-bold mb-0">{{ event.name }}</h6>
+                                    </div>
+                                    <div class="pt-2 border-top">
+                                        <a href="{% url 'event_edit' event.pk %}" class="btn btn-sm btn-link text-decoration-none p-0 fw-bold" style="color: var(--royal-teal); font-size: 0.7rem;">
+                                            Verify Details <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="event-card p-5 text-center bg-white opacity-75">
+                    <p class="small text-muted mb-4 text-uppercase fw-bold" style="letter-spacing: 0.1em;">Assign this artist to a celebration to build their portfolio.</p>
+                    <a href="{% url 'artist_assign_event' artist.pk %}" class="btn btn-primary">Assign Event</a>
+                </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

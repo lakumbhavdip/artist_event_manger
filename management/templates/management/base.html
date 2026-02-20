@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Artist Hub | Luxury Event Management{% endblock %}</title>
+    
+    <!-- Indian Regal Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prata&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --royal-teal: #0c3b3b;
+            --indian-saffron: #f4c430;
+            --shahi-gold: #b8860b;
+            --ivory-bg: #fffcf5;
+            --mandala-border: rgba(184, 134, 11, 0.2);
+            --font-regal: 'Prata', serif;
+            --font-modern: 'Poppins', sans-serif;
+            --transition-royal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body { 
+            background-color: var(--ivory-bg); 
+            color: var(--royal-teal);
+            font-family: var(--font-modern); 
+            font-size: 16px; /* Base for rem calculation */
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/p6.png');
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Fluid Typography */
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        .display-4 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+        .display-5 { font-size: clamp(2rem, 5vw, 3.5rem); }
+
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: var(--font-regal);
+            color: var(--royal-teal);
+            word-wrap: break-word;
+        }
+
+        /* --- Mobile Optimized Navbar --- */
+        .navbar { 
+            background: var(--royal-teal);
+            padding: 0.6rem 0;
+            border-bottom: 3px solid var(--indian-saffron);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+        
+        .navbar-brand {
+            font-size: 1.4rem;
+            color: var(--indian-saffron) !important;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.5rem;
+            color: var(--indian-saffron);
+        }
+
+        .navbar-toggler:focus { box-shadow: none; }
+
+        .nav-link { 
+            color: #ffffff !important;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.8rem 1rem !important;
+            transition: var(--transition-royal);
+            opacity: 0.75;
+        }
+
+        .nav-link.active {
+            color: var(--indian-saffron) !important;
+            opacity: 1;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* --- Mobile Responsive Containers --- */
+        .event-container {
+            width: 100%;
+            padding: 0 1rem;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 576px) { .event-container { max-width: 540px; } }
+        @media (min-width: 768px) { .event-container { max-width: 720px; } }
+        @media (min-width: 992px) { .event-container { max-width: 960px; } }
+        @media (min-width: 1200px) { .event-container { max-width: 1140px; } }
+
+        /* --- Fluid Cards --- */
+        .event-card { 
+            background: white;
+            border: 1px solid var(--mandala-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .event-card { padding: 2rem; }
+        }
+
+        /* --- Professional Buttons --- */
+        .btn {
+            border-radius: 6px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.6rem;
+            font-size: 0.8rem;
+            transition: var(--transition-royal);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 48px; /* Mobile accessibility requirement */
+        }
+
+        @media (max-width: 767px) {
+            .btn-mobile-full { width: 100%; }
+        }
+
+        .btn-primary { 
+            background: var(--royal-teal);
+            border: 1px solid var(--royal-teal);
+            color: var(--indian-saffron);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline-custom {
+            border: 1px solid var(--shahi-gold);
+            color: var(--shahi-gold);
+        }
+        
+        .btn-outline-custom:hover, .btn-outline-custom:active {
+            background: var(--shahi-gold);
+            color: #fff;
+        }
+
+        /* --- Data Lists --- */
+        .list-group-item {
+            padding: 1.25rem;
+            border-color: var(--mandala-border);
+        }
+
+        /* --- Status Badges --- */
+        .event-badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1.5px solid currentColor;
+            display: inline-block;
+        }
+
+        /* --- Form Elements --- */
+        .form-control, .form-select {
+            min-height: 50px;
+            padding: 0.8rem 1.2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            border-color: var(--mandala-border);
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(12, 59, 59, 0.05);
+            border-color: var(--royal-teal);
+        }
+
+        /* --- Custom Scrollbars --- */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--indian-saffron); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="event-container d-flex justify-content-between">
+            <a class="navbar-brand" href="{% url 'artist_list' %}">ARTIST HUB</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navArtistHub">
+                <i class="bi bi-list fs-1"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navArtistHub">
+                <ul class="navbar-nav ms-lg-auto text-center text-lg-start">
+                    <li class="nav-item">
+                        <a href="{% url 'artist_list' %}" class="nav-link {% if 'artist' in request.resolver_match.url_name %}active{% endif %}">Artists</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'event_list' %}" class="nav-link {% if 'event' in request.resolver_match.url_name %}active{% endif %}">Events</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="event-container py-4 py-lg-5 entrance-shahi">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert rounded-2 border-0 shadow-sm p-3 mb-4 d-flex justify-content-between align-items-center" role="alert" style="background: var(--royal-teal); color: var(--indian-saffron); font-size: 0.85rem;">
+                    <span><i class="bi bi-stars me-2"></i>{{ message }}</span>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" style="font-size: 0.6rem;"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Shahi Auto-Dismiss: Auto-remove alerts after 2 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                setTimeout(function() {
+                    // Start fade out transition
+                    alert.style.transition = 'opacity 0.6s ease-in-out';
+                    alert.style.opacity = '0';
+                    setTimeout(function() {
+                        alert.remove();
+                    }, 600); // Wait for transition to complete
+                }, 2000); // 2-second display time
+            });
+        });
+    </script>
+</body>
+</html>

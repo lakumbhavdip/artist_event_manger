@@ -1,0 +1,45 @@
+{% extends 'management/base.html' %}
+
+{% block title %}{% if artist %}Update Profile{% else %}Add Artist{% endif %} | Artist Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="event-card p-4 p-md-5 shadow-sm">
+            <div class="mb-4 text-center">
+                <a href="{% url 'artist_list' %}" class="small text-decoration-none mb-3 d-inline-block text-uppercase fw-bold" style="color: var(--shahi-gold); letter-spacing: 0.1rem; font-size: 0.7rem;">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Repertory
+                </a>
+                <h1 class="display-6 mb-2">{% if artist %}Update Profile{% else %}Artist Onboarding{% endif %}</h1>
+                <div class="small fw-bold text-uppercase opacity-50" style="font-size: 0.65rem;">Official Record Configuration</div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-4">
+                    <label for="name" class="small fw-bold text-uppercase mb-2 d-block" style="color: var(--shahi-gold); font-size: 0.7rem;">Artist Full Identity</label>
+                    <input type="text" 
+                           class="form-control form-control-lg {% if errors.name %}is-invalid{% endif %}" 
+                           id="name" 
+                           name="name" 
+                           placeholder="Enter professional name"
+                           required 
+                           style="border-color: var(--mandala-border);"
+                           value="{% if data.name %}{{ data.name }}{% elif artist %}{{ artist.name }}{% endif %}">
+                    {% if errors.name %}
+                    <div class="invalid-feedback fw-bold mt-2" style="font-size: 0.7rem;">{{ errors.name.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-grid gap-2 pt-3">
+                    <button type="submit" class="btn btn-primary py-3 fw-bold">
+                        {% if artist %}Confirm Changes{% else %}Commit Registration{% endif %}
+                    </button>
+                    <a href="{% url 'artist_list' %}" class="btn btn-link text-muted text-decoration-none small text-uppercase py-2 font-weight-bold">Discard Changes</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
